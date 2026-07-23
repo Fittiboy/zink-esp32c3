@@ -10,11 +10,8 @@ const GPIO_OUT_W1TS: *volatile u32 = @ptrFromInt(GPIO_BASE_ADDR + OUT_W1TS_OFFSE
 const GPIO_OUT_W1TC: *volatile u32 = @ptrFromInt(GPIO_BASE_ADDR + OUT_W1TC_OFFSET);
 
 pub export fn main() void {
-    const pin8_mask = blk: {
-        var mask: GpioPinReg = .{ .raw = 0 };
-        mask.bits.p8 = true;
-        break :blk mask;
-    };
+    var pin8_mask: GpioPinReg = .{ .raw = 0 };
+    pin8_mask.bits.p8 = true;
 
     GPIO_EN_W1TS.* = pin8_mask.raw;
 
